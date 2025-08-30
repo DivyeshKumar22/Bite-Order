@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Menu Item | Luxury Hotel</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #b38b6d;
+        --primary-dark: #8a6a52;
+        --secondary: #1a1a2e;
+        --accent: #e94560;
+        --light: #f9f5f0;
+        --dark: #16213e;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Montserrat', sans-serif;
+      }
+
+      body {
+        background-color: var(--light);
+        min-height: 100vh;
+        color: var(--secondary);
+      }
+
+      /* Luxury Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
+        color: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        background: linear-gradient(to right, var(--primary), var(--light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .header button {
+        padding: 12px 25px;
+        font-size: 16px;
+        background-color: var(--primary);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 4px 15px rgba(179, 139, 109, 0.3);
+      }
+
+      .header button:hover {
+        background-color: var(--accent);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+      }
+
+      /* Form Container */
+      .form-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 40px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .form-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--secondary);
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .form-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--secondary);
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background-color: white; /* Ensure input background is white */
+      }
+
+      .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.25rem rgba(179, 139, 109, 0.25);
+        outline: none;
+      }
+
+      .form-select {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23333' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 16px 12px;
+        background-color: white; /* Ensure select background is white */
+      }
+
+      .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.25rem rgba(179, 139, 109, 0.25);
+        outline: none;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(179, 139, 109, 0.4);
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(179, 139, 109, 0.6);
+      }
+
+      .preview-container {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(249, 245, 240, 0.5);
+        border-radius: 10px;
+        border: 1px dashed var(--primary);
+      }
+
+      .preview-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        color: var(--secondary);
+        margin-bottom: 15px;
+      }
+
+      .preview-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .preview-img {
+        height: 180px;
+        background-color: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ccc;
+      }
+
+      .preview-body {
+        padding: 15px;
+      }
+
+      .preview-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .preview-description {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .preview-price {
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .form-container {
+          padding: 30px;
+          margin: 30px 20px;
+        }
+        
+        .header {
+          padding: 15px 20px;
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>RESTO ITEM MANAGEMENT</h1>
+      <button onclick="window.location.href='/dashboard'">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+      </button>
+    </div>
+
+    <div class="form-container">
+      <h2 class="form-title">Add Item to Menu </h2>
+      
+      <form id="itemForm">
+        <div class="form-group">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" id="name" class="form-control" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" class="form-control" rows="3" required></textarea>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="price" class="form-label">Price (₹)</label>
+              <input type="number" step="0.01" id="price" class="form-control" required />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="originalPrice" class="form-label">Original Price (₹)</label>
+              <input type="number" step="0.01" id="originalPrice" class="form-control" required />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="quantity" class="form-label">Quantity</label>
+              <input type="number" step="0.01" id="quantity" class="form-control" required />
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="category" class="form-label">Category</label>
+          <select id="category" class="form-select" required>
+            <option value="">Select a category</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Salad">Salad</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Beverage">Beverage</option>
+            <option value="Sushi">Sushi</option>
+            <option value="Steak">Steak</option>
+            <option value="Sandwich">Sandwich</option>
+            <option value="Breakfast">Breakfast</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="imageUrl" class="form-label">Custom Image URL (optional)</label>
+          <input type="url" id="imageUrl" class="form-control" placeholder="Leave blank to use category image" />
+        </div>
+        
+        <button type="button" onclick="submitItem()" class="btn-submit">
+          <i class="fas fa-plus-circle"></i> Add Menu Item
+        </button>
+      </form>
+      
+      <div class="preview-container">
+        <h3 class="preview-title">Item Preview</h3>
+        <div class="preview-card" id="itemPreview">
+          <div class="preview-img" id="previewImage">
+            <i class="fas fa-utensils fa-3x"></i>
+          </div>
+          <div class="preview-body">
+            <h4 class="preview-name" id="previewName">Item Name</h4>
+            <p class="preview-description" id="previewDescription">Item description will appear here</p>
+            <div class="preview-price" id="previewPrice">₹0.00</div>
+            <div class="preview-quantity" id="previewQuantity">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Category to image mapping
+      const categoryImages = {
+        'Pizza': 'https://i0.wp.com/olivesandlamb.com/wp-content/uploads/2024/05/Chicken-Parmesan-Pizza-10-4x5-1.jpg?resize=819%2C1024&ssl=1',
+        'Burger': 'https://thumbs.dreamstime.com/b/perfect-hamburger-classic-burger-american-cheeseburger-isolated-colorful-orange-background-giant-large-massive-thick-extra-59055576.jpg',
+        'Pasta': 'https://s.lightorangebean.com/media/20240914160809/Spicy-Penne-Pasta_-done.png',
+        'Salad': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzojxjclj_4ioTHYYPCj66BQH1Th2zJekLxw&s',
+        'Dessert': 'https://www.brit.co/media-library/3-ingredient-dessert-recipes.jpg?id=23305200&width=400&height=493',
+        'Beverage': 'https://imageio.forbes.com/specials-images/imageserve/662ef259a18d4fbf712a399c/Craft-Cocktail-Assortment-on-Well-Lit-Bar/960x0.jpg?height=471&width=711&fit=bounds',
+        'Sushi': 'https://i.shgcdn.com/170776f5-8678-4b7b-aba7-9157fd1b5aab/-/format/auto/-/preview/3000x3000/-/quality/lighter/',
+        'Steak': 'https://www.petergbouchier.com.au/cdn/shop/articles/Steak_and_rocket_on_plate.jpg?v=1724724050',
+        'Sandwich': 'https://images.arla.com/recordid/15F33607-F6D9-4952-B6AA210D3033BF14/club-sandwich1.jpg?format=jpg&width=1200&height=630&mode=crop',
+        'Breakfast': 'https://thumbs.dreamstime.com/b/south-indian-breakfast-idli-dosa-chutney-indian-breakfast-lentil-rice-pancake-also-known-as-dosa-dumplings-known-as-idli-158574513.jpg'
+      };
+
+      // Update preview as user types
+      document.addEventListener('DOMContentLoaded', function() {
+        const formInputs = document.querySelectorAll('#itemForm input, #itemForm textarea, #itemForm select');
+        
+        formInputs.forEach(input => {
+          input.addEventListener('input', updatePreview);
+        });
+        
+        // Initialize preview
+        updatePreview();
+      });
+
+      function updatePreview() {
+        const name = document.getElementById('name').value || 'Item Name';
+        const description = document.getElementById('description').value || 'Item description will appear here';
+        const price = document.getElementById('price').value ? parseFloat(document.getElementById('price').value).toFixed(2) : '0.00';
+        const category = document.getElementById('category').value;
+        const imageUrl = document.getElementById('imageUrl').value;
+        const quantity = document.getElementById('quantity').value||1;
+
+        // Update preview elements
+        document.getElementById('previewName').textContent = name;
+        document.getElementById('previewDescription').textContent = description;
+        document.getElementById('previewPrice').textContent = `₹${price}`;
+        document.getElementById('previewQuantity').textContent = `Quantity-${quantity}`;
+
+        // Update preview image
+        const previewImage = document.getElementById('previewImage');
+        if (imageUrl) {
+          previewImage.innerHTML = `<img src="${imageUrl}" alt="${name}" style="width:100%;height:100%;object-fit:cover;">`;
+        } else if (category) {
+          previewImage.innerHTML = `<img src="${categoryImages[category]}" alt="${category}" style="width:100%;height:100%;object-fit:cover;">`;
+        } else {
+          previewImage.innerHTML = '<i class="fas fa-utensils fa-3x"></i>';
+        }
+      }
+
+      function submitItem() {
+        const name = document.getElementById("name").value.trim();
+        const description = document.getElementById("description").value.trim();
+        const price = document.getElementById("price").value.trim();
+        const originalPrice = document.getElementById("originalPrice").value.trim();
+        const category = document.getElementById("category").value.trim();
+        const imageUrl = document.getElementById("imageUrl").value.trim();
+        const quantity = document.getElementById("quantity").value.trim();
+
+        const userId = localStorage.getItem("userId");
+
+        if (!userId) {
+          alert("Please log in to add items.");
+          window.location.href = "/login";
+          return;
+        }
+
+        if (!name || !description || !price || !originalPrice || !category) {
+          alert("Please fill in all required fields.");
+          return;
+        }
+
+        // Use custom image URL if provided, otherwise use category image
+        const finalImageUrl = imageUrl || categoryImages[category] || null;
+
+        const itemData = {
+          name,
+          description,
+          price: parseFloat(price),
+          originalPrice: parseFloat(originalPrice),
+          category,
+          imageUrl: finalImageUrl,
+          quantity
+        };
+
+        fetch(`http://localhost:8070/api/users/${userId}/items`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(itemData),
+        })
+          .then((res) => {
+            if (!res.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return res.text();
+          })
+          .then((msg) => {
+            alert("Item added successfully!");
+            window.location.href = "/dashboard";
+          })
+          .catch((err) => {
+            console.error("Error:", err);
+            alert("Failed to add item. Please try again.");
+          });
+      }
+    </script>
+  </body>
+</html>

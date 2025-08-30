@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to FoodExpress</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #fc8019;
+        --primary-light: #ff9a3c;
+        --secondary: #2b1e16;
+        --light: #f8f8f8;
+        --dark: #1a1a1a;
+        --accent: #ff4d4f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--light);
+        color: var(--secondary);
+        overflow-x: hidden;
+        height: 100vh;
+      }
+
+      /* Food Animation */
+      .food-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .food-item {
+        position: absolute;
+        font-size: 24px;
+        animation: falling linear infinite;
+        opacity: 0.8;
+        z-index: -1;
+      }
+
+      @keyframes falling {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Main Content */
+      .welcome-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .welcome-title {
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+        animation: fadeIn 1.5s ease-out;
+      }
+
+      .welcome-subtitle {
+        font-size: 1.5rem;
+        color: var(--secondary);
+        margin-bottom: 3rem;
+        max-width: 600px;
+        animation: fadeIn 2s ease-out;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 1.5rem;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: white;
+        border: 2px solid var(--primary);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-light);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(252, 128, 25, 0.3);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+      }
+
+      .btn-outline:hover {
+        background-color: rgba(252, 128, 25, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(252, 128, 25, 0.2);
+      }
+
+      .btn i {
+        margin-right: 8px;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .welcome-title {
+          font-size: 3.5rem;
+        }
+
+        .welcome-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Food Animation Container -->
+    <div class="food-animation" id="foodAnimation"></div>
+
+    <!-- Main Content -->
+    <div class="welcome-container">
+      <h1 class="welcome-title">Welcome to FoodExpress</h1>
+      <p class="welcome-subtitle">
+        The ultimate platform for food lovers and restaurant owners
+      </p>
+
+      <div class="action-buttons">
+        <a th:href="@{/login}" class="btn btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a th:href="@{/signup}" class="btn btn-outline">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </a>
+      </div>
+    </div>
+
+    <script>
+  // Food items for animation
+  const foodItems = [
+        { icon: "🍕", color: "#FF9500" }, // Pizza
+        { icon: "🍔", color: "#FFCC00" }, // Burger
+        { icon: "🍟", color: "#FFAA00" }, // Fries
+        { icon: "🌭", color: "#FF6B00" }, // Hotdog
+        { icon: "🍿", color: "#FFD700" }, // Popcorn
+        { icon: "🍣", color: "#FF6347" }, // Sushi
+        { icon: "🍦", color: "#87CEEB" }, // Ice Cream
+        { icon: "🍩", color: "#D2B48C" }, // Donut
+        { icon: "🍪", color: "#8B4513" }, // Cookie
+        { icon: "🥗", color: "#7CFC00" }, // Salad
+        { icon: "🍜", color: "#FF8C00" }, // Ramen
+        { icon: "🍝", color: "#FFA500" }, // Spaghetti
+        { icon: "🍛", color: "#FFD700" }, // Curry
+        { icon: "🍤", color: "#FF6347" }, // Shrimp
+        { icon: "🍉", color: "#FF1493" }, // Watermelon
+        { icon: "🥪", color: "#CD853F" }, // Sandwich
+        { icon: "🍲", color: "#A0522D" }, // Stew
+        { icon: "🥟", color: "#F4A460" }, // Dumpling
+        { icon: "🍙", color: "#FFF8DC" }, // Rice Ball
+        { icon: "🍚", color: "#F5F5DC" }, // Rice
+        { icon: "🍞", color: "#DEB887" }, // Bread
+        { icon: "🧀", color: "#FFD700" }, // Cheese
+        { icon: "🍇", color: "#9370DB" }, // Grapes
+        { icon: "🍈", color: "#98FB98" }, // Melon
+        { icon: "🍒", color: "#DC143C" }, // Cherries
+        { icon: "🍓", color: "#FF69B4" }, // Strawberry
+        { icon: "🥑", color: "#556B2F" }, // Avocado
+        { icon: "🥦", color: "#7CFC00" }, // Broccoli
+        { icon: "🧅", color: "#9932CC" }, // Onion
+        { icon: "🍄", color: "#8B4513" }, // Mushroom
+      ];
+
+  // Create falling food items with random starting positions
+  function createFoodItems() {
+    const container = document.getElementById('foodAnimation');
+    const numItems = 30;
+    const viewportHeight = window.innerHeight;
+    const viewportWidth = window.innerWidth;
+
+    for (let i = 0; i < numItems; i++) {
+      const food = document.createElement('div');
+      const randomFood = foodItems[Math.floor(Math.random() * foodItems.length)];
+      
+      food.className = 'food-item';
+      food.innerHTML = randomFood.icon;
+      food.style.color = randomFood.color;
+      
+      // Random starting position anywhere on screen
+      const startY = Math.random() * viewportHeight;
+      const startX = Math.random() * viewportWidth;
+      
+      // Random animation duration (5-15 seconds)
+      const duration = Math.random() * 10 + 5;
+      
+      food.style.left = startX + 'px';
+      food.style.top = startY + 'px';
+      food.style.animationDuration = duration + 's';
+      food.style.animationDelay = (Math.random() * 5) + 's';
+      food.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      
+      // Set custom animation for each food item
+      food.style.animationName = 'falling' + i;
+      
+      // Create unique animation for this food item
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes falling${i} {
+          0% {
+            transform: translate(0, 0) rotate(0deg);
+            opacity: 0;
+          }
+          10% {
+            opacity: 0.8;
+          }
+          90% {
+            opacity: 0.8;
+          }
+          100% {
+            transform: translate(${Math.random() * 200 - 100}px, ${viewportHeight - startY + 100}px) 
+                       rotate(${Math.random() > 0.5 ? '' : '-'}360deg);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+      
+      container.appendChild(food);
+    }
+  }
+
+  // Initialize animation
+  window.onload = function() {
+    createFoodItems();
+    
+    // Refresh food items periodically
+    setInterval(() => {
+      const container = document.getElementById('foodAnimation');
+      container.innerHTML = '';
+      createFoodItems();
+    }, 30000);
+  };
+
+  // Handle window resize
+  window.addEventListener('resize', function() {
+    const container = document.getElementById('foodAnimation');
+    container.innerHTML = '';
+    createFoodItems();
+  });
+</script>
+  </body>
+</html>

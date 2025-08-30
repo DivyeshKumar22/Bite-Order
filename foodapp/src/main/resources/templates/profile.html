@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #ff4757;
+        --primary-light: #ff6b81;
+        --secondary: #ff6348;
+        --light: #f8f9fa;
+        --dark: #2f3542;
+        --gray: #a4b0be;
+        --success: #2ed573;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fff5f5 0%, #ffecec 100%);
+        color: var(--dark);
+        line-height: 1.6;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background Elements */
+      .bg-circle {
+        position: fixed;
+        border-radius: 50%;
+        background: rgba(255, 107, 129, 0.1);
+        z-index: -1;
+        animation: float 15s infinite ease-in-out;
+      }
+
+      .circle-1 {
+        width: 300px;
+        height: 300px;
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+      }
+
+      .circle-2 {
+        width: 200px;
+        height: 200px;
+        bottom: -50px;
+        right: -50px;
+        animation-delay: 2s;
+      }
+
+      .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 30%;
+        right: -50px;
+        animation-delay: 4s;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(10px, 10px) rotate(5deg);
+        }
+        50% {
+          transform: translate(-10px, 5px) rotate(-5deg);
+        }
+        75% {
+          transform: translate(5px, -10px) rotate(3deg);
+        }
+      }
+
+      /* Navbar Styles */
+      .navbar {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        height: 70vh;
+        width: 80px;
+        margin-top: 120px;
+        margin-left: 10px;
+        padding: 30px 15px;
+        border-radius: 30px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        box-shadow: 5px 0 20px rgba(220, 119, 97, 0.8);
+        z-index: 100;
+        transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      .nav-links {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 25px;
+        align-items: center;
+      }
+
+      .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        font-size: 22px;
+        position: relative;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .navbar a:hover {
+        background-color: white;
+        color: var(--primary);
+        transform: translateY(-5px) scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .navbar a:hover::after {
+        content: attr(title);
+        position: absolute;
+        left: 80px;
+        background: white;
+        color: var(--dark);
+        padding: 8px 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        white-space: nowrap;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        animation: fadeInRight 0.3s ease-out forwards;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Profile Container */
+      .container {
+        max-width: 800px;
+        margin: 30px auto 30px 120px;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.5s ease;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: fadeInUp 0.8s 0.3s ease-out forwards;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+      }
+
+      @keyframes fadeInUp {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        text-align: center;
+        color: var(--primary);
+        margin-bottom: 30px;
+        font-size: 32px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 2px;
+      }
+
+      /* Profile Info Section */
+      .profile-info {
+        margin: 30px 0;
+      }
+
+      .profile-info p {
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .profile-info strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--dark);
+        font-size: 16px;
+      }
+
+      .profile-info input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #eee;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f9f9f9;
+      }
+
+      .profile-info input:focus {
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.2);
+        outline: none;
+      }
+
+      .profile-info input:read-only {
+        background: #f5f5f5;
+        color: #666;
+      }
+
+      /* Buttons */
+      .button-container {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .update-btn {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .update-btn-left {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 107, 129, 0.3);
+      }
+
+      .update-btn-right {
+        background: linear-gradient(135deg, #2ed573, #7bed9f);
+        color: white;
+        box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
+      }
+
+      .update-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .update-btn:active {
+        transform: translateY(1px);
+      }
+
+      /* Responsive Styles */
+      
+@media (max-width: 768px) {
+  .container {
+    margin: 80px 20px 90px; /* Extra bottom margin for navbar */
+  }
+}
+@media (max-width: 768px) {
+  .button-container {
+    flex-direction: column;
+  }
+  
+}
+@media (max-width: 480px) {
+  h2 {
+    font-size: 26px;
+  }
+  .profile-info input {
+    padding: 12px;
+  }
+  .update-btn {
+    padding: 15px;
+  }
+}
+
+      @media (max-width: 992px) {
+        .container {
+          margin-left: 100px;
+          width: calc(100% - 120px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 20px;
+        }
+
+        .navbar {
+          height: 60px;
+          width: 100%;
+          flex-direction: row;
+          justify-content: space-around;
+          margin: 0;
+          top: 0;
+          left: 0;
+          border-radius: 0;
+          padding: 0 15px;
+        }
+
+        .nav-links {
+          flex-direction: row;
+          width: 100%;
+          justify-content: space-around;
+          gap: 0;
+        }
+
+        .navbar a:hover::after {
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          margin-left: 0;
+        }
+
+        .container {
+          margin: 80px 20px 20px;
+          width: auto;
+          padding: 30px;
+        }
+
+        .button-container {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 25px 20px;
+          margin: 70px 15px 15px;
+        }
+
+        h2 {
+          font-size: 26px;
+        }
+
+        .profile-info input {
+          padding: 12px;
+        }
+
+        .update-btn {
+          padding: 12px;
+        }
+      }
+
+      /* Animation for success message */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .success-pulse {
+        animation: pulse 1.5s infinite;
+      }
+    </style>
+  </head>
+  <body onload="loadProfile()">
+    <!-- Background Elements -->
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="nav-links">
+        <a th:href="@{/dashboard}" title="Home"><i class="fas fa-home"></i></a>
+        <a th:href="@{/profile}" title="Profile"><i class="fas fa-user"></i></a>
+        <a th:href="@{/cart}" title="Cart"
+          ><i class="fas fa-shopping-cart"></i
+        ></a>
+        <a th:href="@{/dashboard}" title="Notifications"
+          ><i
+            class="fas fa-bell notification-icon"
+            onclick="toggleNotificationBox()"
+            title="Notifications"
+          ></i
+        ></a>
+        <a th:href="@{/}" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+      </div>
+    </div>
+
+    <!-- Profile Page Content -->
+    <div class="container">
+      <h2>Your Profile</h2>
+      <div class="profile-info">
+        <p>
+          <strong>Name:</strong>
+          <input type="text" id="userNameInput" readonly />
+        </p>
+        <p>
+          <strong>Email:</strong>
+          <input type="email" id="userEmailInput" readonly />
+        </p>
+        <p>
+          <strong>Phone:</strong>
+          <input type="text" id="userPhoneInput" disabled />
+        </p>
+        <p>
+          <strong>Address:</strong>
+          <input type="text" id="userAddressInput" readonly />
+        </p>
+      </div>
+
+      <!-- Container for buttons -->
+      <div class="button-container">
+        <button
+          type="button"
+          class="update-btn update-btn-left"
+          onclick="editProfile()"
+        >
+          <i class="fas fa-edit"></i> Edit Profile
+        </button>
+        <button
+          type="button"
+          class="update-btn update-btn-right"
+          onclick="saveChanges()"
+          id="saveBtn"
+        >
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Animation for container on load
+      document.addEventListener('DOMContentLoaded', function() {
+        // Trigger confetti when save is successful
+        const saveBtn = document.getElementById('saveBtn');
+        saveBtn.addEventListener('click', function() {
+          this.classList.add('success-pulse');
+          setTimeout(() => {
+            this.classList.remove('success-pulse');
+          }, 1500);
+        });
+      });
+
+      function toggleNotificationBox() {
+        const notificationBox = document.getElementById("notificationBox");
+        // Toggle the display property of the notification box
+        if (
+          notificationBox.style.display === "none" ||
+          notificationBox.style.display === ""
+        ) {
+          notificationBox.style.display = "block";
+        } else {
+          notificationBox.style.display = "none";
+        }
+      }
+
+      function editProfile() {
+        document.getElementById("userNameInput").removeAttribute("readonly");
+        document.getElementById("userEmailInput").removeAttribute("readonly");
+        document.getElementById("userPhoneInput").removeAttribute("disabled");
+        document.getElementById("userAddressInput").removeAttribute("readonly");
+
+        // Add focus effect
+        document.getElementById("userNameInput").focus();
+        
+        // Animate the edit button
+        const editBtn = document.querySelector('.update-btn-left');
+        editBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          editBtn.style.transform = 'scale(1)';
+        }, 200);
+
+        Swal.fire({
+          title: "Edit Mode Activated!",
+          text: "You can now update your profile information.",
+          icon: "info",
+          backdrop: `
+            rgba(255,107,129,0.4)
+            url("/images/nyan-cat.gif")
+            center top
+            no-repeat
+          `,
+          showConfirmButton: false,
+          timer: 1500
+        });
+      }
+
+      function loadProfile() {
+        let phoneNumber = localStorage.getItem("userPhone");
+        if (!phoneNumber) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Session Expired',
+            text: 'Please login again',
+            willClose: () => {
+              window.location.href = "/";
+            }
+          });
+          return;
+        }
+
+        fetch(`/api/get-user?phoneno=${phoneNumber}`)
+          .then((response) => response.json())
+          .then((user) => {
+            document.getElementById(
+              "userNameInput"
+            ).value = `${user.firstName} ${user.lastName}`;
+            document.getElementById("userEmailInput").value = user.email;
+            document.getElementById("userPhoneInput").value = user.mobileNumber;
+            document.getElementById("userAddressInput").value =
+              user.address || "";
+          })
+          .catch((error) => {
+            console.error("Error fetching user:", error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Oops...',
+              text: 'Failed to load profile data!',
+              footer: 'Please try again later'
+            });
+          });
+      }
+
+      function saveChanges() {
+        let updatedName = document.getElementById("userNameInput").value;
+        let updatedEmail = document.getElementById("userEmailInput").value;
+        let updatedPhone = document.getElementById("userPhoneInput").value;
+        let updatedAddress = document.getElementById("userAddressInput").value;
+        let phoneNumber = localStorage.getItem("userPhone");
+
+        if (!updatedName.trim() || !updatedEmail.trim() || !updatedPhone.trim()) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Missing Information',
+            text: 'Please fill in all required fields',
+            showConfirmButton: false,
+            timer: 1500
+          });
+          return;
+        }
+
+        let nameParts = updatedName.split(" ");
+        let firstName = nameParts[0];
+        let lastName = nameParts.slice(1).join(" ");
+
+        const updatedUser = {
+          mobileNumber: phoneNumber,
+          firstName: firstName,
+          lastName: lastName,
+          email: updatedEmail,
+          mobileNumber: updatedPhone,
+          address: updatedAddress,
+        };
+
+        // Show loading state
+        const saveBtn = document.getElementById('saveBtn');
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        saveBtn.disabled = true;
+
+        fetch("/api/update-profile", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(updatedUser),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.status === 200) {
+              // Success animation
+              saveBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+              saveBtn.style.background = 'linear-gradient(135deg, #2ed573, #7bed9f)';
+              
+              Swal.fire({
+                position: 'center',
+                icon: 'success',
+                title: 'Profile Updated!',
+                showConfirmButton: false,
+                timer: 1500
+              });
+
+              setTimeout(() => {
+                saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+                saveBtn.style.background = 'linear-gradient(135deg, #2ed573, #7bed9f)';
+                saveBtn.disabled = false;
+                loadProfile(); // Reload profile to show updated data
+              }, 2000);
+            } else {
+              throw new Error(result.message || "Error updating profile");
+            }
+          })
+          .catch((error) => {
+            console.error("Error updating profile:", error);
+            saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+            saveBtn.disabled = false;
+            
+            Swal.fire({
+              icon: 'error',
+              title: 'Update Failed',
+              text: error.message,
+              footer: 'Please try again'
+            });
+          });
+      }
+    </script>
+  </body>
+</html>

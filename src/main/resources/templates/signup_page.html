@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | Food Delivery</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #fc8019;
+        --primary-dark: #e67317;
+        --secondary: #2b1e16;
+        --light: #f8f8f8;
+        --dark: #1a1a1a;
+        --error: #ff4d4f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        background-color: var(--light);
+        color: var(--dark);
+      }
+
+      .signup-container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .logo h1 {
+        color: var(--primary);
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .logo p {
+        color: #666;
+      }
+
+      .form-section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px dashed var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--secondary);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.2);
+        outline: none;
+      }
+
+      .password-container {
+        position: relative;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        cursor: pointer;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+      }
+
+      .submit-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(252, 128, 25, 0.3);
+      }
+
+      .submit-btn:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .response-message {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .error {
+        background-color: rgba(255, 77, 79, 0.1);
+        color: var(--error);
+      }
+
+      .success {
+        background-color: rgba(0, 161, 82, 0.1);
+        color: #00a152;
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 25px;
+        color: #666;
+      }
+
+      .login-link a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .signup-container {
+          padding: 30px 20px;
+          margin: 20px;
+        }
+        
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="signup-container">
+      <div class="logo">
+        <h1><i class="fas fa-utensils"></i> FoodExpress</h1>
+        <p>Create your restaurant account</p>
+      </div>
+
+      <form id="signupForm">
+        <!-- Personal Information Section -->
+        <div class="form-section">
+          <h3 class="section-title"><i class="fas fa-user"></i> Personal Information</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="mobile_no">Mobile Number</label>
+              <input type="tel" id="mobile_no" name="mobile_no" class="form-control" required pattern="[0-9]{10}" maxlength="10">
+            </div>
+            
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" class="form-control">
+            </div>
+            
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="pincode">Pincode</label>
+              <input type="text" id="pincode" name="pincode" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-container">
+                <input type="password" id="password" name="password" class="form-control" required>
+                <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restaurant Information Section -->
+        <div class="form-section">
+          <h3 class="section-title"><i class="fas fa-store"></i> Restaurant Information</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="hotel_name">Restaurant Name</label>
+              <input type="text" id="hotelName" name="hotelName" class="form-control" required>
+            </div> 
+            
+            <div class="form-group">
+              <label for="hotel_address">Restaurant Address</label>
+              <input type="text" id="hotelAddress" name="hotelAddress" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="hotel_pincode">Restaurant Pincode</label>
+              <input type="text" id="hotelPincode" name="hotelPincode" class="form-control" required>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="signupBtn">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+
+        <div id="response" class="response-message" style="display: none;"></div>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="/login">Login</a>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Toggle password visibility
+      document.getElementById("togglePassword").addEventListener("click", function() {
+        const passwordInput = document.getElementById("password");
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type", type);
+        this.classList.toggle("fa-eye-slash");
+      });
+
+      // Form submission
+      document.getElementById("signupForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+        const responseEl = document.getElementById("response");
+        const signupBtn = document.getElementById("signupBtn");
+
+        // Check for empty fields
+        for (const key in data) {
+          if (!data[key]) {
+            responseEl.textContent = `Please fill in the ${key.replace("_", " ")} field`;
+            responseEl.className = "response-message error";
+            responseEl.style.display = "block";
+            return;
+          }
+        }
+
+        // Show loading state
+        signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+        signupBtn.disabled = true;
+
+        fetch("http://localhost:8070/api/users/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        })
+          .then(async (response) => {
+            const message = await response.text();
+            if (!response.ok) throw new Error(message);
+            
+            responseEl.textContent = message;
+            responseEl.className = "response-message success";
+            responseEl.style.display = "block";
+
+            if (message.includes("Welcome")) {
+              setTimeout(() => {
+                window.location.href = "/login";
+              }, 1500);
+            }
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            responseEl.textContent = error.message || "Signup failed due to server error";
+            responseEl.className = "response-message error";
+            responseEl.style.display = "block";
+          })
+          .finally(() => {
+            signupBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+            signupBtn.disabled = false;
+          });
+      });
+    </script>
+  </body>
+</html>

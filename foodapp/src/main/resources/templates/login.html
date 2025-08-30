@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Food App</title>
+    <!-- Include Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Include Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    
+    <style>
+        :root {
+            --primary-color: #ff6f00;
+            --primary-hover: #e65c00;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            transform: translateY(0);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6f00, #ff9e00);
+            animation: rainbow 8s linear infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .login-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        input[type="text"],
+        input[type="password"] {
+            width: 350px;
+            height: 50px;
+            padding: 10px 15px 10px 45px;
+            margin: 10px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: none;
+        }
+        
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 111, 0, 0.25);
+            outline: none;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        input[type="text"]:focus + .input-icon,
+        input[type="password"]:focus + .input-icon {
+            color: var(--primary-color);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: var(--primary-color);
+            border: none;
+            padding: 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 111, 0, 0.4);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .login-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .signup-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--secondary-color);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .signup-link:hover {
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+        
+        .forgot-password-link {
+            display: block;
+            text-align: right;
+            margin-top: 5px;
+            color: var(--secondary-color);
+            font-size: 14px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .forgot-password-link:hover {
+            color: var(--primary-color);
+            transform: translateX(-3px);
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            transition: var(--transition);
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .alert.animate__animated {
+            animation-duration: 0.5s;
+        }
+        
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 0 15px;
+            }
+            
+            .login-btn {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container animate__animated animate__fadeIn">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="usr" placeholder="Username" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="pwd" placeholder="Password" required>
+            </div>
+            
+            <!-- Forgot Password link -->
+            <a th:href="@{/forgotpassword}" class="forgot-password-link animate__animated animate__fadeIn">
+                <i class="fas fa-question-circle"></i> Forgot Password?
+            </a>
+
+            <button type="submit" class="login-btn" id="loginButton">
+                <span id="loginText">Log In</span>
+                <span id="loginSpinner" class="spinner" style="display: none;"></span>
+            </button>
+        </form>
+        
+        <a th:href="@{/signup-page}" class="signup-link animate__animated animate__fadeIn">
+            <i class="fas fa-user-plus"></i> Don't have an account? Sign up
+        </a>
+        
+        <div id="messageContainer"></div> <!-- Message Container for alerts -->
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#loginForm").submit(function (e) {
+                e.preventDefault();
+                const username = $("#usr").val();
+                const password = $("#pwd").val();
+                
+                // Show loading state
+                $("#loginText").text("Logging in...");
+                $("#loginSpinner").show();
+                $("#loginButton").prop("disabled", true);
+                
+                // Simulate API call with timeout
+                setTimeout(function() {
+                    $.get(
+                        `/api/login?username=${username}&password=${password}`,
+                        function (data, status) {
+                            if (data.status === 200) {
+                                $("#messageContainer").html(`
+                                    <div class="alert alert-success animate__animated animate__fadeIn">
+                                        <strong>Success!</strong> Logged in successfully.
+                                    </div>
+                                `); 
+                                localStorage.setItem("type", "user");
+                                localStorage.setItem("userPhone", data.message);
+                                
+                                // Redirect after a slight delay to show success message
+                                setTimeout(function() {
+                                    window.location.href = "/dashboard";
+                                }, 1000);
+                            } else {
+                                $("#messageContainer").html(`
+                                    <div class="alert alert-danger animate__animated animate__shakeX">
+                                        <strong>Error!</strong> Invalid username or password.
+                                    </div>
+                                `);
+                                $("#loginText").text("Log In");
+                                $("#loginSpinner").hide();
+                                $("#loginButton").prop("disabled", false);
+                            }
+                        }
+                    ).fail(function () {
+                        $("#messageContainer").html(`
+                            <div class="alert alert-danger animate__animated animate__shakeX">
+                                <strong>Error!</strong> Unable to connect to the server. Please try again later.
+                            </div>
+                        `);
+                        $("#loginText").text("Log In");
+                        $("#loginSpinner").hide();
+                        $("#loginButton").prop("disabled", false);
+                    });
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
